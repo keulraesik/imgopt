@@ -1,0 +1,24 @@
+{
+  "name": "imgopt",
+  "version": "0.1.0",
+  "description": "Local CLI image optimizer aiming to beat TinyPNG by combining mozjpeg/pngquant/oxipng/cwebp/avifenc with a perceptual quality search.",
+  "type": "module",
+  "bin": {
+    "imgopt": "src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/cli.js",
+    "bench": "node src/bench.js"
+  },
+  "dependencies": {
+    "commander": "^12.1.0",
+    "execa": "^9.5.1",
+    "kleur": "^4.1.5",
+    "p-limit": "^6.1.0",
+    "sharp": "^0.33.5",
+    "ssim.js": "^3.5.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

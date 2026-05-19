@@ -1,0 +1,20 @@
+node_modules/
+out/
+test-samples/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Env
+.env
+.env.*
+!.env.example
+
+# Optimizer outputs anywhere in the tree
+*.opt.*
