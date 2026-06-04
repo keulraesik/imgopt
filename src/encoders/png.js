@@ -40,11 +40,10 @@ export const encodePng = {
 };
 
 async function runPngquant(buf, quality) {
-  const minQ = Math.max(0, quality - 15);
-  const maxQ = Math.min(100, quality);
+  const maxQ = Math.min(100, Math.max(0, quality));
   const { stdout } = await execa(
     'pngquant',
-    ['--quality', `${minQ}-${maxQ}`, '--speed', '1', '--strip', '--force', '--output', '-', '-'],
+    ['--quality', `0-${maxQ}`, '--speed', '1', '--strip', '--force', '--output', '-', '-'],
     { input: buf, encoding: 'buffer' }
   );
   return stdout;

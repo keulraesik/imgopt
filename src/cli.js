@@ -72,8 +72,12 @@ async function safeRun(file, root) {
   try {
     return await optimizeOne(file, { ...opts, sourceRoot: root });
   } catch (err) {
-    return { input: file, error: err.message };
+    return { input: file, error: formatError(err) };
   }
+}
+
+function formatError(err) {
+  return err?.shortMessage ?? err?.message ?? String(err);
 }
 
 async function expandInputs(args) {
